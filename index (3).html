@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>타임 랭킹</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>⏱️ 타임 랭킹</h1>
+
+    <section class="card">
+      <div class="row">
+        <input id="name" placeholder="이름" maxlength="20" autocomplete="off">
+        <input id="time" class="time" placeholder="기록 (예: 1:23.45)" inputmode="text" autocomplete="off">
+      </div>
+      <p class="sub hint">분:초.소수 형식 또는 초 단위로 입력해요. 예) 1:23.45, 83.45</p>
+      <button id="addBtn" class="full">등록</button>
+      <p class="msg" id="msg"></p>
+    </section>
+
+    <section class="card best">
+      <h2>👑 최고 기록 (가장 빠른 시간)</h2>
+      <div id="best" class="sub">아직 기록이 없어요.</div>
+    </section>
+
+    <section class="card stats">
+      <div><b id="sCount">0</b><span>참가 기록</span></div>
+      <div><b id="sAvg">-</b><span>평균</span></div>
+      <div><b id="sTop">-</b><span>최고</span></div>
+    </section>
+
+    <section class="card">
+      <h2>랭킹 (빠른 순)</h2>
+      <ol id="list"></ol>
+      <p class="empty" id="empty">기록을 등록하면 랭킹이 표시돼요.</p>
+
+      <button id="resetBtn" class="full ghost">1~3위 제외하고 초기화</button>
+      <div id="confirmBox" class="confirm" hidden>
+        <p class="sub">1~3위를 뺀 나머지 기록이 모두 삭제돼요. 되돌릴 수 없어요.</p>
+        <div class="row">
+          <button id="doReset" class="danger">삭제하기</button>
+          <button id="cancelReset" class="ghost">취소</button>
+        </div>
+      </div>
+
+      <button id="clearBtn" class="full warn">전체 삭제 (최고 기록 제외)</button>
+      <div id="clearBox" class="confirm" hidden>
+        <p class="sub">랭킹의 모든 기록이 삭제돼요. 서버 시간과 함께 저장된 최고 기록은 유지돼요. 되돌릴 수 없어요.</p>
+        <div class="row">
+          <button id="doClear" class="danger">전체 삭제</button>
+          <button id="cancelClear" class="ghost">취소</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="sub" id="mode"></p>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
