@@ -13,7 +13,7 @@ const useFirebase = FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
 const $ = (id) => document.getElementById(id);
 
 let entries = [];   // { id, name, ms, ts }  (ms = 기록, ts = 저장 시각)
-let best = null;    // { name, ms, ts }      (가장 빠른 기록)
+let best = null;    // { name, ms, ts }      (가장 긴 기록)
 let recordsRef = null, bestRef = null, ServerValue = null;
 
 // ===== 2) 유틸 =====
@@ -43,8 +43,8 @@ const fmtTime = (ts) =>
     hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
   });
 const say = (t) => { $("msg").textContent = t; };
-// 빠른(작은) 기록이 앞, 같은 기록이면 먼저 등록한 순
-const sorted = () => entries.slice().sort((a, b) => a.ms - b.ms || a.ts - b.ts);
+// 긴(큰) 기록이 앞, 같은 기록이면 먼저 등록한 순
+const sorted = () => entries.slice().sort((a, b) => b.ms - a.ms || a.ts - b.ts);
 
 // ===== 3) 화면 그리기 =====
 function render() {
@@ -140,13 +140,13 @@ async function addRecord() {
       await recordsRef.push({ name, ms, ts: ServerValue.TIMESTAMP });
       // 최고 기록 갱신: 서버에서 현재 값과 비교하고, 시간은 서버 시간으로 기록
       const res = await bestRef.transaction((cur) =>
-        !cur || ms < cur.ms ? { name, ms, ts: ServerValue.TIMESTAMP } : undefined
+        !cur || ms > cur.ms ? { name, ms, ts: ServerValue.TIMESTAMP } : undefined
       );
       isBest = res.committed;
     } else {
       const now = Date.now();
       entries.push({ id: String(now), name, ms, ts: now });
-      isBest = !best || ms < best.ms;
+      isBest = !best || ms > best.ms;
       if (isBest) best = { name, ms, ts: now };
       saveLocal();
       render();
